@@ -1,3 +1,5 @@
+import java.util.List;
+
 public class NoteController {
     private MainWindow view;
     private NoteModel model;
@@ -24,5 +26,13 @@ public class NoteController {
 
     public void updateTextArea(String text){ 
         view.setTextAreaContent(text);
+    }
+
+    public void deleteNote(){
+        model.deleteNote();
+        view.setTextAreaContent(model.getLastNote().getContent());
+    }
+    public List<Note> getNoteList(){
+        return model.getNoteList();
     }
 }

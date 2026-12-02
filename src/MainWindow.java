@@ -16,6 +16,8 @@ public class MainWindow extends JFrame
     private JPanel sideBarPanel;
     private JTextArea textArea;
 
+    private JList SideList;
+
     MainWindow() {
         // setting window size, title, other default properties
         this.setSize(windowWidth, windowHeight);
@@ -55,5 +57,9 @@ public class MainWindow extends JFrame
 
     public void setTextAreaContent(String text){
         textArea.setText(text);
+    }
+
+    public void setSideList(){
+        
     }
 }

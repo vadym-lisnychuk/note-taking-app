@@ -4,8 +4,6 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 
-import javax.swing.text.View;
-
 public class NoteModel {
     private final String notesDirectory = "notes";
 
@@ -68,6 +66,12 @@ public class NoteModel {
     public void saveNote(String content) {
         Path path = Path.of(notesDirectory, activeNoteName);
 
+        for(int i = 0; i < notes.size(); i++){
+            if (notes.get(i).getName().equals(activeNoteName)){
+                notes.get(i).setContent(content);
+            }
+        }
+
         try {
             Files.writeString(path, content);
         } catch (IOException e) {
@@ -75,7 +79,50 @@ public class NoteModel {
         }
     }
 
+    public int deleteNote(){
+        Note.decreaseID();
+        Path path = Path.of(notesDirectory, activeNoteName);
+        
+        try {
+            Files.deleteIfExists(path);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+
+        for (int i = 0; i < notes.size(); i++) {
+            Note note = notes.get(i);
+
+            String newName = "note" + i;
+
+            Path oldPath = Path.of(notesDirectory, note.getName() + ".txt");
+            Path newPath = Path.of(notesDirectory, newName + ".txt");
+
+            try {
+                Files.move(oldPath, newPath);
+                note.setName(newName);
+
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        }
+        notes.removeIf(note -> note.getName().equals(activeNoteName));
+
+        if(notes.size() > 0){
+            setActiveNote(getLastNote().getName());
+            return 0;
+        }
+        else{
+            initializeNotes();
+            return -1;
+        }
+    }
+
     private void setActiveNote(String newActiveNoteName){
         activeNoteName = newActiveNoteName;
+    }
+
+    public List<Note> getNoteList(){
+        return notes;
     }
 }

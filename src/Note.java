@@ -21,11 +21,19 @@ public class Note {
         content = text;
     }
 
+    void setName(String text){
+        name = text;
+    }
+
     String getName(){
         return name;
     }
 
     String getContent(){ 
         return content;
+    }
+
+    static public void decreaseID(){
+        --ID;
     }
 }
