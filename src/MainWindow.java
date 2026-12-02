@@ -17,6 +17,7 @@ public class MainWindow extends JFrame
     private JTextArea textArea;
 
     MainWindow() {
+        // setting window size, title, other default properties
         this.setSize(windowWidth, windowHeight);
         this.setLocationRelativeTo(null);
         this.setTitle(windowTitle);
@@ -27,17 +28,19 @@ public class MainWindow extends JFrame
         textArea = new JTextArea();
         textArea.setPreferredSize(new Dimension(800, 600));
 
+        // part of the main window that is responsible for text area segment
         mainPanel = new JPanel();
         mainPanel.setPreferredSize(new Dimension(800, 600));
         mainPanel.add(textArea);
         mainPanel.setBackground(Color.DARK_GRAY);
         
+        // sidebar and its properties
         sideBarPanel = new JPanel();
         sideBarPanel.setPreferredSize(new Dimension(185, 600));
         sideBarPanel.setBackground(Color.LIGHT_GRAY);
 
         
-        // adding
+        // adding everything together
         this.add(mainPanel, BorderLayout.CENTER);
         this.add(sideBarPanel, BorderLayout.WEST);
         

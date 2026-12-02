@@ -6,10 +6,15 @@ public class Note {
     private String content;
 
     Note(){
-        ID++;
-
         name = baseName + ID + ".txt";
         content = "";
+        ID++;
+    }
+
+    Note(String content){
+        name = baseName + ID + ".txt";
+        this.content = content;
+        ID++;
     }
 
     void setContent(String text) {

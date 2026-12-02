@@ -31,3 +31,5 @@ bin/
 # Local reminder data
 .REMINDERS.txt
 .reminders-*.tmp
+src/META-INF/MANIFEST.MF
+src/manifest.mf
