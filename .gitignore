@@ -33,3 +33,5 @@ bin/
 .reminders-*.tmp
 src/META-INF/MANIFEST.MF
 src/manifest.mf
+
+*.txt

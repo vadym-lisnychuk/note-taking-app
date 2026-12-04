@@ -1,6 +1,7 @@
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
+import java.util.List;
 
 import javax.swing.*;
 
@@ -13,10 +14,8 @@ public class MainWindow extends JFrame
     
     // Main window components
     private JPanel mainPanel;
-    private JPanel sideBarPanel;
+    private MainWindowSidebarList sidebarPanel;
     private JTextArea textArea;
-
-    private JList SideList;
 
     MainWindow() {
         // setting window size, title, other default properties
@@ -26,7 +25,7 @@ public class MainWindow extends JFrame
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.setResizable(false);      
         this.setLayout(new BorderLayout());
-
+        
         textArea = new JTextArea();
         textArea.setPreferredSize(new Dimension(800, 600));
 
@@ -34,17 +33,12 @@ public class MainWindow extends JFrame
         mainPanel = new JPanel();
         mainPanel.setPreferredSize(new Dimension(800, 600));
         mainPanel.add(textArea);
-        mainPanel.setBackground(Color.DARK_GRAY);
+        mainPanel.setBackground(Color.WHITE);
         
-        // sidebar and its properties
-        sideBarPanel = new JPanel();
-        sideBarPanel.setPreferredSize(new Dimension(185, 600));
-        sideBarPanel.setBackground(Color.LIGHT_GRAY);
 
         
         // adding everything together
         this.add(mainPanel, BorderLayout.CENTER);
-        this.add(sideBarPanel, BorderLayout.WEST);
         
         // IMPORTRANT TO KEEP THE LAST
         this.setVisible(true);
@@ -59,7 +53,12 @@ public class MainWindow extends JFrame
         textArea.setText(text);
     }
 
-    public void setSideList(){
-        
+    public void setSidebarList(MainWindowSidebarList sb){
+        sidebarPanel = sb;
+        this.add(sidebarPanel, BorderLayout.WEST);
+    }
+
+    public void updateSidebar(List<Note> l){
+        sidebarPanel.updateSidebar(l);
     }
 }

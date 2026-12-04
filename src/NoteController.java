@@ -9,8 +9,7 @@ public class NoteController {
         this.view = view;
         this.model = model;
 
-        String lastNoteContent = model.getLastNote().getContent();
-        view.setTextAreaContent(lastNoteContent);
+        setActiveNoteLast();
     }
 
     public void saveNote() {
@@ -19,20 +18,35 @@ public class NoteController {
 
     public void newNote(){ 
         model.newNote();
-        
-        String lastNoteContent = model.getLastNote().getContent();
-        view.setTextAreaContent(lastNoteContent);
-    }
-
-    public void updateTextArea(String text){ 
-        view.setTextAreaContent(text);
+        setActiveNoteLast();
+        view.updateSidebar(getNoteList());
     }
 
     public void deleteNote(){
         model.deleteNote();
-        view.setTextAreaContent(model.getLastNote().getContent());
+        setActiveNoteLast();
+
+        view.updateSidebar(getNoteList());
     }
     public List<Note> getNoteList(){
         return model.getNoteList();
+    }
+
+    public void setActiveNote(String noteName){
+        model.setActiveNote(noteName);
+
+        String content = "";
+        for (int i = 0; i < model.getNoteList().size(); i++) {
+            Note currentNote = model.getNote(i);
+
+            if(currentNote.getName().equals(noteName))
+                content = currentNote.getContent();
+        }
+        view.setTextAreaContent(content);
+    }
+
+    public void setActiveNoteLast(){
+        model.setActiveNoteLast();
+        view.setTextAreaContent(model.getLastNote().getContent());
     }
 }

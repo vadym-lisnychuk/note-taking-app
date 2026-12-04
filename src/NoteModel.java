@@ -16,9 +16,30 @@ public class NoteModel {
         initializeNotes();
     }
 
-    public void initializeNotes() {
-        System.out.println("Initialazing notes.....");
+    // setters
+    public void setActiveNote(String activeNoteName){
+        this.activeNoteName = activeNoteName;
+    }
 
+    public void setActiveNoteLast(){
+        this.activeNoteName = this.notes.get(notes.size() - 1).getName();
+    }
+
+    // getters
+    public List<Note> getNoteList(){
+        return notes;
+    }
+
+    public Note getNote(int i){
+        if(i > -1 && i < notes.size()){
+            return notes.get(i);
+        }
+        else{
+            return null;
+        }
+    }
+
+    public void initializeNotes() {
         int id = 0;
         while (true) {
             Path file = Path.of(notesDirectory, "note" + id + ".txt");
@@ -42,7 +63,7 @@ public class NoteModel {
         if(notes.size() == 0)
             newNote();
 
-        activeNoteName = notes.getLast().getName();
+        setActiveNoteLast();
     }
 
     public Note getLastNote() {
@@ -80,6 +101,9 @@ public class NoteModel {
     }
 
     public int deleteNote(){
+        if(notes.size() == 0)
+            return -1;
+
         Note.decreaseID();
         Path path = Path.of(notesDirectory, activeNoteName);
         
@@ -109,7 +133,7 @@ public class NoteModel {
         notes.removeIf(note -> note.getName().equals(activeNoteName));
 
         if(notes.size() > 0){
-            setActiveNote(getLastNote().getName());
+            setActiveNoteLast();
             return 0;
         }
         else{
@@ -118,11 +142,4 @@ public class NoteModel {
         }
     }
 
-    private void setActiveNote(String newActiveNoteName){
-        activeNoteName = newActiveNoteName;
-    }
-
-    public List<Note> getNoteList(){
-        return notes;
-    }
 }
