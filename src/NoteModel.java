@@ -13,6 +13,15 @@ public class NoteModel {
 
     // active note name
     NoteModel(){
+        try {
+            Path directory = Path.of(notesDirectory);
+            if (!Files.exists(directory)) {
+                Files.createDirectories(directory);
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
         initializeNotes();
     }
 
@@ -141,5 +150,4 @@ public class NoteModel {
             return -1;
         }
     }
-
 }
