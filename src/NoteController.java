@@ -25,7 +25,6 @@ public class NoteController {
     public void deleteNote(){
         model.deleteNote();
         setActiveNoteLast();
-
         view.updateSidebar(getNoteList());
     }
     public List<Note> getNoteList(){

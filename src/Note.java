@@ -36,4 +36,8 @@ public class Note {
     static public void decreaseID(){
         --ID;
     }
+
+    static public void nullifyID(){
+        ID = 0;
+    }
 }

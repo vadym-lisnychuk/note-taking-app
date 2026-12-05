@@ -109,45 +109,34 @@ public class NoteModel {
         }
     }
 
-    public int deleteNote(){
-        if(notes.size() == 0)
-            return -1;
-
-        Note.decreaseID();
-        Path path = Path.of(notesDirectory, activeNoteName);
-        
-        try {
-            Files.deleteIfExists(path);
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-
+    public void deleteNote(){
+        List<Note> listAfterDeletion = new ArrayList<>();
 
         for (int i = 0; i < notes.size(); i++) {
-            Note note = notes.get(i);
-
-            String newName = "note" + i;
-
-            Path oldPath = Path.of(notesDirectory, note.getName() + ".txt");
-            Path newPath = Path.of(notesDirectory, newName + ".txt");
+            Note currentNote = notes.get(i);
+            Path path = Path.of(notesDirectory, currentNote.getName());
 
             try {
-                Files.move(oldPath, newPath);
-                note.setName(newName);
-
+                Files.deleteIfExists(path);
             } catch (IOException e) {
                 e.printStackTrace();
             }
-        }
-        notes.removeIf(note -> note.getName().equals(activeNoteName));
 
-        if(notes.size() > 0){
-            setActiveNoteLast();
-            return 0;
+            if(currentNote.getName().equals(activeNoteName)) {
+                continue;
+            }
+            else{
+                listAfterDeletion.add(currentNote);
+            }
         }
-        else{
-            initializeNotes();
-            return -1;
+
+        notes.clear();
+        Note.nullifyID();
+
+        for (int j = 0; j < listAfterDeletion.size(); j++) {
+            newNote();
+            saveNote(listAfterDeletion.get(j).getContent());
         }
+        
     }
 }
