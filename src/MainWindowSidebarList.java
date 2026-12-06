@@ -16,15 +16,20 @@ public class MainWindowSidebarList extends JPanel {
         notesList = new JList();
         notesList.setBackground(Color.LIGHT_GRAY);
         notesList.setForeground(Color.DARK_GRAY);
-        updateSidebar(controller.getNoteList());
-
+        
         notesList.addListSelectionListener(e -> {
-            String name = notesList.getSelectedValue().toString();
-            if (name != null) {
-                controller.setActiveNote(name);
+            if(notesList.getSelectedValue() == null){
+                // do nothing
             }
+            else{
+                String name = notesList.getSelectedValue().toString();
+                if (name != null) {
+                    controller.setActiveNote(name);
+                }
+            }            
         });
-
+        
+        updateSidebar(controller.getNoteList());
         this.add(notesList, BorderLayout.CENTER);
     }
 
@@ -39,5 +44,6 @@ public class MainWindowSidebarList extends JPanel {
         }
 
         this.notesList.setListData(noteNames);
+        this.notesList.setSelectedValue(l.getLast().getName(), getFocusTraversalKeysEnabled());
     }
 }
