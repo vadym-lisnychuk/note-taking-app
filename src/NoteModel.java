@@ -31,7 +31,7 @@ public class NoteModel {
     }
 
     public void setActiveNoteLast(){
-        this.activeNoteName = this.notes.get(notes.size() - 1).getName();
+        this.activeNoteName = this.notes.getLast().getName();
     }
 
     // getters
@@ -110,6 +110,12 @@ public class NoteModel {
     }
 
     public void deleteNote(){
+        if(notes.size() == 1){
+            notes.get(0).setContent("");
+            saveNote("");
+            return;
+        }
+
         List<Note> listAfterDeletion = new ArrayList<>();
 
         for (int i = 0; i < notes.size(); i++) {
